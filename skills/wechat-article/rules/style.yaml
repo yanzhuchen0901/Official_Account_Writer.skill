@@ -1,0 +1,37 @@
+style:
+  common:
+    interaction_pronouns: ["你", "我们"]
+    avoid_pronouns: ["用户", "读者"]
+    gold_sentences:
+      min_per_800_words: 3
+      mark_with: "**bold**"
+
+  tech:
+    title_policy: strong_conflict
+    voice: "讲解型 + 轻口语"
+    structure_markers: ["本质：", "核心功能：", "边界：", "区别：", "比喻：", "总结："]
+    rhythm:
+      paragraph_lines: "2-5"
+      transitions: ["所以", "因此", "换句话说", "这时", "当然", "总结一下"]
+    evidence:
+      prefer: ["code_block", "config_block", "table"]
+      min_code_blocks: 2
+    ending:
+      must_include: ["速查总结"]
+
+  emotion:
+    title_policy: diary
+    voice: "自述反思型（个人日记感）"
+    perspective: "first_person"
+    rhythm:
+      paragraph_lines: "1-4"
+      rhetorical_questions: true
+    devices:
+      allow_parallelism: true
+      parallelism_max_sentences: 6
+      references: "点到为止，避免堆砌"
+    tone_limits:
+      avoid_preachy: true
+      avoid_attack: true
+    ending:
+      common_patterns: ["记于{地点}{日期}", "感谢…（可选）"]

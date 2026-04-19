@@ -1,0 +1,39 @@
+format_rules:
+  heading:
+    level1: "# "
+    level2: "## "
+    level3: "### "
+
+  paragraph:
+    max_lines: 5
+    spacing: double
+
+  emphasis:
+    strong: "**text**"
+    code: "`text`"
+
+  quote: "> text"
+
+  list:
+    bullet: "- "
+    number: "1. "
+
+  separator: "---"
+
+  code_block:
+    fence: "```"
+    prefer_language_hint: true
+
+  table:
+    allow: true
+    note: "表格用于对比速查；情感日记尽量少用"
+
+  image:
+    allow: true
+    placeholder: "![配图说明](图片链接或留空)"
+
+  wechat_specific:
+    add_emoji: optional
+    add_blank_line: true
+    tech_allow_table: true
+    emotion_reduce_headings: true

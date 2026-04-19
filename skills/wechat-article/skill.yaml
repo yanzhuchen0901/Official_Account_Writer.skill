@@ -1,0 +1,54 @@
+name: wechat-article-writer
+version: 1.0.0
+description: 公众号文章自动写作 Skill，支持技术长文与个人日记风情感文；含大纲生成、正文撰写、润色与SEO优化
+
+author: YourName
+tags:
+  - writing
+  - wechat
+  - content-generation
+
+triggers:
+  - keywords: ["写公众号", "公众号文章", "微信文章", "推文", "写推文", "写长文", "写技术文章", "写年终总结"]
+  - intents: ["write_article", "generate_wechat_post"]
+
+prompts:
+  system: ./prompts/system.md
+  outline: ./prompts/outline.md
+  writing: ./prompts/writing.md
+  polish: ./prompts/polish.md
+  seo: ./prompts/seo.md
+
+rules:
+  style: ./rules/style.yaml
+  format: ./rules/format.yaml
+  forbidden: ./rules/forbidden.yaml
+
+output:
+  format: markdown
+  auto_save: true
+  save_path: ../../output/wechat-articles/
+  naming_rule: "{date}_{title}.md"
+
+wechat:
+  default_title_format: "【AI原创】{topic}"
+  length:
+    min: 800
+    max: 3000
+  enable_seo: true
+  enable_polish: true
+  article_types:
+    tech:
+      title_policy: strong_conflict
+      default_template: tutorial
+    emotion:
+      title_policy: diary
+      default_template: story
+
+modes:
+  - name: quick
+    description: 快速写作（15分钟）
+  - name: standard
+    description: 标准写作（30分钟）
+  - name: deep
+    description: 深度写作（1小时+）
